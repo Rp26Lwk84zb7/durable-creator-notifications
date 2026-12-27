@@ -6,11 +6,11 @@ Start with the request a maintainer can run:
 INFRAI_API_KEY=... SUBSCRIBER_ONLINE=true npm start
 ```
 
-As a solo founder, I outsource undifferentiated plumbing. Infrai handles this with one key and one base URL for both capabilities. The service models a creator-commerce asset becoming available. A validated request names `subscriberId`, `assetId`, `title`, and `online`. Online subscribers receive `asset.ready` through `realtime.publish`; offline subscribers get the same event in `queue.publish`, so delivery waits for the consumer.
+The service models a creator-commerce asset becoming available. A validated request names `subscriberId`, `assetId`, `title`, and `online`. Online subscribers receive `asset.ready` through `realtime.publish`; offline subscribers get the same event in `queue.publish`, so delivery waits for the consumer. One key and one base URL cover both capabilities.
 
 `src/infrai_client.ts` is the small transport boundary. It sends an explicit method, decodes `{ok,data,error,metadata}` before interpreting status, and backs off on 429 responses. The key stays in `INFRAI_API_KEY`; a browser receives only a token issued by a server-side session flow.
 
-Migration off the incumbent Pusher/Knock path is one observable step:
+The migration replaces the incumbent Pusher/Knock path in one observable step:
 
 1. Create the `creator:<subscriberId>` channel and deploy the service beside the incumbent.
 2. Compare `asset.ready` delivery counts for a test cohort.
